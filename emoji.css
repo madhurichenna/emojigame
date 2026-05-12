@@ -1,0 +1,225 @@
+/* ── RESET ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── BODY ── */
+body {
+  font-family: 'Nunito', sans-serif;
+  background: #c8c6f7;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── NAVBAR ── */
+nav {
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  height: 64px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #1a1a2e;
+}
+
+.brand svg {
+  width: 28px;
+  height: 28px;
+}
+
+.scores {
+  display: flex;
+  gap: 28px;
+}
+
+.score-item {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.score-item span {
+  color: #6c63ff;
+}
+
+/* ── MAIN ── */
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 20px 40px;
+}
+
+/* ── RESULT SCREEN (WIN / LOSE) ── */
+#result-screen {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 20px;
+  animation: fadeIn 0.4s ease;
+}
+
+#result-screen.show {
+  display: flex;
+}
+
+#result-screen h2 {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+}
+
+#result-screen p {
+  font-size: 1.1rem;
+  color: #fff;
+  font-weight: 700;
+}
+
+#play-again-btn {
+  margin-top: 10px;
+  background: #6c63ff;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 38px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 18px rgba(108, 99, 255, 0.4);
+}
+
+#play-again-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(108, 99, 255, 0.5);
+}
+
+/* ── GAME BOARD GRID ── */
+#game-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  width: 100%;
+  max-width: 860px;
+  animation: fadeIn 0.5s ease;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── EMOJI CARD ── */
+.emoji-card {
+  background: #b8b5f0;
+  border-radius: 18px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.emoji-card:hover {
+  transform: scale(1.06);
+  background: #a9a5ec;
+  box-shadow: 0 8px 28px rgba(108, 99, 255, 0.22);
+}
+
+.emoji-card:active {
+  transform: scale(0.96);
+}
+
+.emoji-card .emoji {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  line-height: 1;
+  pointer-events: none;
+  transition: transform 0.2s;
+}
+
+.emoji-card:hover .emoji {
+  transform: scale(1.12);
+}
+
+/* ── CORRECT FLASH (Green) ── */
+.emoji-card.correct {
+  animation: flashCorrect 0.45s ease forwards;
+}
+
+@keyframes flashCorrect {
+  0%   { background: #b8b5f0; }
+  40%  { background: #6ddb8a; transform: scale(1.08); }
+  100% { background: #b8b5f0; transform: scale(1); }
+}
+
+/* ── WRONG FLASH (Red) ── */
+.emoji-card.wrong {
+  animation: flashWrong 0.45s ease forwards;
+}
+
+@keyframes flashWrong {
+  0%   { background: #b8b5f0; }
+  40%  { background: #f76e7a; transform: scale(0.95); }
+  100% { background: #b8b5f0; transform: scale(1); }
+}
+
+/* ── SCORE BOUNCE ── */
+.score-bounce {
+  animation: scoreBounce 0.35s ease;
+}
+
+@keyframes scoreBounce {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  #game-board {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  nav {
+    padding: 0 16px;
+  }
+  .scores {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  #game-board {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

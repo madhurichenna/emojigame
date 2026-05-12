@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Emoji Game</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="game.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="brand">
+    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="14" cy="14" r="3.5" fill="#6c63ff"/>
+      <line x1="14" y1="2" x2="14" y2="12" stroke="#6c63ff" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="14" y1="16" x2="14" y2="26" stroke="#6c63ff" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="2" y1="14" x2="12" y2="14" stroke="#6c63ff" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="16" y1="14" x2="26" y2="14" stroke="#6c63ff" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="5.5" y1="5.5" x2="11.8" y2="11.8" stroke="#6c63ff" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="16.2" y1="16.2" x2="22.5" y2="22.5" stroke="#6c63ff" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="22.5" y1="5.5" x2="16.2" y2="11.8" stroke="#6c63ff" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="11.8" y1="16.2" x2="5.5" y2="22.5" stroke="#6c63ff" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    Emoji Game
+  </div>
+  <div class="scores">
+    <div class="score-item">Score: <span id="score-display">0</span></div>
+    <div class="score-item">Top Score: <span id="top-score-display">0</span></div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main>
+  <!-- RESULT SCREEN -->
+  <div id="result-screen">
+    <h2 id="result-title">🎉 You Won!</h2>
+    <p id="result-msg">You clicked all emojis without repeating!</p>
+    <button id="play-again-btn">Play Again</button>
+  </div>
+
+  <!-- GAME BOARD -->
+  <div id="game-board"></div>
+</main>
+
+<script src="game.js"></script>
+</body>
+</html>
