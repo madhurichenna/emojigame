@@ -1,49 +1,652 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
   <title>Emoji Game</title>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="game.css"/>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+
+    *,
+    *::before,
+    *::after{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
+
+    body{
+      font-family:'Nunito',sans-serif;
+      background:#c8c6f7;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      background:#ffffff;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 32px;
+      height:70px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.08);
+      position:sticky;
+      top:0;
+      z-index:100;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-size:1.3rem;
+      font-weight:900;
+      color:#1a1a2e;
+    }
+
+    .brand svg{
+      width:30px;
+      height:30px;
+    }
+
+    .scores{
+      display:flex;
+      gap:24px;
+      flex-wrap:wrap;
+    }
+
+    .score-item{
+      font-size:1rem;
+      font-weight:800;
+      color:#1a1a2e;
+    }
+
+    .score-item span{
+      color:#6c63ff;
+    }
+
+    /* MAIN */
+
+    main{
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      padding:32px 20px 40px;
+    }
+
+    /* RESULT SCREEN */
+
+    #result-screen{
+      display:none;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      flex:1;
+      gap:20px;
+    }
+
+    #result-screen.show{
+      display:flex;
+    }
+
+    #result-screen h2{
+      font-size:2.5rem;
+      font-weight:900;
+      color:#fff;
+      text-shadow:0 2px 12px rgba(0,0,0,0.18);
+    }
+
+    #result-screen p{
+      font-size:1.1rem;
+      color:#fff;
+      font-weight:700;
+      text-align:center;
+      max-width:400px;
+    }
+
+    #play-again-btn{
+      margin-top:10px;
+      background:#6c63ff;
+      color:#fff;
+      border:none;
+      border-radius:12px;
+      padding:14px 38px;
+      font-size:1.1rem;
+      font-weight:800;
+      cursor:pointer;
+      box-shadow:0 4px 18px rgba(108,99,255,0.4);
+      transition:0.2s;
+    }
+
+    #play-again-btn:hover{
+      transform:translateY(-2px);
+      box-shadow:0 8px 24px rgba(108,99,255,0.5);
+    }
+
+    /* GAME BOARD */
+
+    #game-board{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+      width:100%;
+      max-width:860px;
+    }
+
+    .emoji-card{
+      background:#b8b5f0;
+      border-radius:18px;
+      aspect-ratio:1/1;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      transition:0.2s;
+      user-select:none;
+    }
+
+    .emoji-card:hover{
+      transform:scale(1.06);
+      background:#a9a5ec;
+      box-shadow:0 8px 28px rgba(108,99,255,0.22);
+    }
+
+    .emoji-card:active{
+      transform:scale(0.96);
+    }
+
+    .emoji{
+      font-size:clamp(2.4rem,5vw,3.6rem);
+      transition:0.2s;
+    }
+
+    .emoji-card:hover .emoji{
+      transform:scale(1.12);
+    }
+
+    /* CORRECT */
+
+    .emoji-card.correct{
+      animation:flashCorrect 0.45s ease forwards;
+    }
+
+    @keyframes flashCorrect{
+
+      0%{
+        background:#b8b5f0;
+      }
+
+      40%{
+        background:#6ddb8a;
+        transform:scale(1.08);
+      }
+
+      100%{
+        background:#b8b5f0;
+        transform:scale(1);
+      }
+    }
+
+    /* WRONG */
+
+    .emoji-card.wrong{
+      animation:flashWrong 0.45s ease forwards;
+    }
+
+    @keyframes flashWrong{
+
+      0%{
+        background:#b8b5f0;
+      }
+
+      40%{
+        background:#f76e7a;
+        transform:scale(0.95);
+      }
+
+      100%{
+        background:#b8b5f0;
+        transform:scale(1);
+      }
+    }
+
+    /* SCORE BOUNCE */
+
+    .score-bounce{
+      animation:scoreBounce 0.35s ease;
+    }
+
+    @keyframes scoreBounce{
+
+      0%{
+        transform:scale(1);
+      }
+
+      50%{
+        transform:scale(1.35);
+      }
+
+      100%{
+        transform:scale(1);
+      }
+    }
+
+    /* MOBILE */
+
+    @media(max-width:600px){
+
+      #game-board{
+        grid-template-columns:repeat(3,1fr);
+        gap:12px;
+      }
+
+      nav{
+        padding:0 16px;
+      }
+
+      .scores{
+        gap:14px;
+      }
+    }
+
+    @media(max-width:380px){
+
+      #game-board{
+        grid-template-columns:repeat(2,1fr);
+      }
+    }
+
+  </style>
 </head>
+
 <body>
 
-<!-- NAVBAR -->
-<nav>
-  <div class="brand">
-    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="14" cy="14" r="3.5" fill="#6c63ff"/>
-      <line x1="14" y1="2" x2="14" y2="12" stroke="#6c63ff" stroke-width="2.5" stroke-linecap="round"/>
-      <line x1="14" y1="16" x2="14" y2="26" stroke="#6c63ff" stroke-width="2.5" stroke-linecap="round"/>
-      <line x1="2" y1="14" x2="12" y2="14" stroke="#6c63ff" stroke-width="2.5" stroke-linecap="round"/>
-      <line x1="16" y1="14" x2="26" y2="14" stroke="#6c63ff" stroke-width="2.5" stroke-linecap="round"/>
-      <line x1="5.5" y1="5.5" x2="11.8" y2="11.8" stroke="#6c63ff" stroke-width="2.5" stroke-linecap="round"/>
-      <line x1="16.2" y1="16.2" x2="22.5" y2="22.5" stroke="#6c63ff" stroke-width="2.5" stroke-linecap="round"/>
-      <line x1="22.5" y1="5.5" x2="16.2" y2="11.8" stroke="#6c63ff" stroke-width="2.5" stroke-linecap="round"/>
-      <line x1="11.8" y1="16.2" x2="5.5" y2="22.5" stroke="#6c63ff" stroke-width="2.5" stroke-linecap="round"/>
-    </svg>
-    Emoji Game
-  </div>
-  <div class="scores">
-    <div class="score-item">Score: <span id="score-display">0</span></div>
-    <div class="score-item">Top Score: <span id="top-score-display">0</span></div>
-  </div>
-</nav>
+  <!-- NAVBAR -->
 
-<!-- MAIN -->
-<main>
-  <!-- RESULT SCREEN -->
-  <div id="result-screen">
-    <h2 id="result-title">🎉 You Won!</h2>
-    <p id="result-msg">You clicked all emojis without repeating!</p>
-    <button id="play-again-btn">Play Again</button>
-  </div>
+  <nav>
 
-  <!-- GAME BOARD -->
-  <div id="game-board"></div>
-</main>
+    <div class="brand">
 
-<script src="game.js"></script>
+      <svg viewBox="0 0 28 28" fill="none">
+        <circle cx="14" cy="14" r="3.5" fill="#6c63ff"/>
+        <line x1="14" y1="2" x2="14" y2="12" stroke="#6c63ff" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="14" y1="16" x2="14" y2="26" stroke="#6c63ff" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="2" y1="14" x2="12" y2="14" stroke="#6c63ff" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="16" y1="14" x2="26" y2="14" stroke="#6c63ff" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+
+      Emoji Game
+
+    </div>
+
+    <div class="scores">
+
+      <div class="score-item">
+        Score:
+        <span id="score-display">0</span>
+      </div>
+
+      <div class="score-item">
+        Top Score:
+        <span id="top-score-display">0</span>
+      </div>
+
+      <div class="score-item">
+        Time Left:
+        <span id="timer-display">05:00</span>
+      </div>
+
+    </div>
+
+  </nav>
+
+  <!-- MAIN -->
+
+  <main>
+
+    <!-- RESULT -->
+
+    <div id="result-screen">
+
+      <h2 id="result-title">
+        🎉 You Won!
+      </h2>
+
+      <p id="result-msg">
+        You clicked all emojis without repeating!
+      </p>
+
+      <button id="play-again-btn">
+        Play Again
+      </button>
+
+    </div>
+
+    <!-- BOARD -->
+
+    <div id="game-board"></div>
+
+  </main>
+
+  <script>
+
+    const ALL_EMOJIS = [
+      '🤭','🙌','🤩','😷',
+      '🤫','😍','😆','🤕',
+      '🥵','😛','😄','🤪',
+      '😂','🥳','🤔','😎',
+      '🥺','😡','😱','🤗',
+      '😴','🤓','😜','🙃',
+      '🤧','🥴','😬','🫡',
+      '🫶','😇','🥹','😏'
+    ];
+
+    const BOARD_SIZE = 12;
+
+    let score = 0;
+
+    let topScore =
+      parseInt(localStorage.getItem('emojiTopScore') || '0');
+
+    let clickedEmojis = new Set();
+
+    let currentBoard = [];
+
+    let gameOver = false;
+
+    let timer;
+
+    let timeLeft = 300;
+
+    /* ELEMENTS */
+
+    const scoreDisplay =
+      document.getElementById('score-display');
+
+    const topScoreDisplay =
+      document.getElementById('top-score-display');
+
+    const timerDisplay =
+      document.getElementById('timer-display');
+
+    const gameBoard =
+      document.getElementById('game-board');
+
+    const resultScreen =
+      document.getElementById('result-screen');
+
+    const resultTitle =
+      document.getElementById('result-title');
+
+    const resultMsg =
+      document.getElementById('result-msg');
+
+    const playAgainBtn =
+      document.getElementById('play-again-btn');
+
+    /* SHUFFLE */
+
+    function shuffle(arr){
+
+      const a = [...arr];
+
+      for(let i = a.length - 1; i > 0; i--){
+
+        const j =
+          Math.floor(Math.random() * (i + 1));
+
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+
+      return a;
+    }
+
+    /* PICK EMOJIS */
+
+    function pickEmojis(){
+
+      return shuffle(ALL_EMOJIS)
+        .slice(0, BOARD_SIZE);
+    }
+
+    /* SCORE */
+
+    function updateScoreDisplay(){
+
+      scoreDisplay.textContent = score;
+
+      topScoreDisplay.textContent = topScore;
+    }
+
+    /* TIMER */
+
+    function updateTimerDisplay(){
+
+      const minutes =
+        Math.floor(timeLeft / 60);
+
+      const seconds =
+        timeLeft % 60;
+
+      timerDisplay.textContent =
+        `${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+    }
+
+    function startTimer(){
+
+      clearInterval(timer);
+
+      timer = setInterval(() => {
+
+        timeLeft--;
+
+        updateTimerDisplay();
+
+        if(timeLeft <= 0){
+
+          clearInterval(timer);
+
+          endGame(false, true);
+        }
+
+      }, 1000);
+    }
+
+    /* BOARD */
+
+    function renderBoard(){
+
+      gameBoard.innerHTML = '';
+
+      const shuffled =
+        shuffle(currentBoard);
+
+      shuffled.forEach(emoji => {
+
+        const card =
+          document.createElement('div');
+
+        card.className = 'emoji-card';
+
+        card.dataset.emoji = emoji;
+
+        card.innerHTML =
+          `<span class="emoji">${emoji}</span>`;
+
+        card.addEventListener('click', onCardClick);
+
+        gameBoard.appendChild(card);
+      });
+    }
+
+    /* CLICK */
+
+    function onCardClick(e){
+
+      if(gameOver){
+        return;
+      }
+
+      const card =
+        e.currentTarget;
+
+      const emoji =
+        card.dataset.emoji;
+
+      /* REPEATED */
+
+      if(clickedEmojis.has(emoji)){
+
+        card.classList.add('wrong');
+
+        setTimeout(() => {
+
+          endGame(false);
+
+        }, 500);
+      }
+
+      /* CORRECT */
+
+      else{
+
+        clickedEmojis.add(emoji);
+
+        score++;
+
+        if(score > topScore){
+
+          topScore = score;
+
+          localStorage.setItem(
+            'emojiTopScore',
+            topScore
+          );
+        }
+
+        updateScoreDisplay();
+
+        scoreDisplay.classList.remove('score-bounce');
+
+        void scoreDisplay.offsetWidth;
+
+        scoreDisplay.classList.add('score-bounce');
+
+        card.classList.add('correct');
+
+        /* WIN */
+
+        if(clickedEmojis.size === BOARD_SIZE){
+
+          setTimeout(() => {
+
+            endGame(true);
+
+          }, 500);
+        }
+
+        else{
+
+          setTimeout(renderBoard, 480);
+        }
+      }
+    }
+
+    /* END GAME */
+
+    function endGame(won, timeout = false){
+
+      gameOver = true;
+
+      clearInterval(timer);
+
+      gameBoard.style.display = 'none';
+
+      resultScreen.classList.add('show');
+
+      /* TIME UP */
+
+      if(timeout){
+
+        resultTitle.textContent =
+          '⏰ Time Up!';
+
+        resultMsg.textContent =
+          `Time limit exceeded! Your score: ${score} | Top Score: ${topScore}`;
+
+        return;
+      }
+
+      /* WON */
+
+      if(won){
+
+        resultTitle.textContent =
+          '🎉 You Won!';
+
+        resultMsg.textContent =
+          `Amazing! You clicked all ${BOARD_SIZE} emojis without repeating. Score: ${score}`;
+      }
+
+      /* LOST */
+
+      else{
+
+        resultTitle.textContent =
+          '💥 Game Over!';
+
+        resultMsg.textContent =
+          `You clicked a repeated emoji! Your score: ${score} | Top Score: ${topScore}`;
+      }
+    }
+
+    /* START */
+
+    function startGame(){
+
+      score = 0;
+
+      timeLeft = 300;
+
+      clickedEmojis.clear();
+
+      gameOver = false;
+
+      currentBoard = pickEmojis();
+
+      updateScoreDisplay();
+
+      updateTimerDisplay();
+
+      startTimer();
+
+      resultScreen.classList.remove('show');
+
+      gameBoard.style.display = 'grid';
+
+      renderBoard();
+    }
+
+    /* PLAY AGAIN */
+
+    playAgainBtn.addEventListener('click', startGame);
+
+    topScoreDisplay.textContent = topScore;
+
+    startGame();
+
+  </script>
+
 </body>
 </html>
